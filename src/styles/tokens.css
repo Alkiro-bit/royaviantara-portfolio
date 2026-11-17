@@ -1,0 +1,64 @@
+:root {
+  /* Colors */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-400: #a3a3a3;
+  --color-gray-401: #a4a4a4;
+  --color-red-500: #fc413d;
+  --color-blue-700: #0060af;
+  --color-blue-900: #003a70;
+  --color-yellow-500: #ffb700;
+  --color-blue-600: #0857c3;
+  --color-orange-500: #f15a22;
+  --color-cyan-700: #006885;
+  --color-red-600: #ed1c24;
+  --color-blue-500: #006cb8;
+  --color-lime-500: #acc42a;
+  --color-red-700: #ed1b2f;
+  --color-red-400: #ff0025;
+  --color-teal-500: #00c89f;
+  --color-blue-800: #002cba;
+  --color-charcoal: #221e20;
+  --color-red-400-alt: #ea4335;
+  --color-yellow-400: #fbbc05;
+  --color-blue-400: #4285f4;
+  --color-green-500: #34a853;
+  --color-sky-500: #28a8e0;
+  --color-yellow-300: #f7e82e;
+  --color-red-500-alt: #e62a2b;
+  --color-green-600: #00ac5b;
+  --color-sky-400: #44c8f5;
+  --color-charcoal-dark: #231f20;
+  --color-sky-500-alt: #00a0e4;
+  --color-blue-500-alt: #2b73c2;
+  --color-red-600-alt: #e61d2b;
+
+  /* Typography */
+  --font-family-sans: "Inter", sans-serif;
+  --font-letter-spacing: -10%;
+  --font-size-10: 10px;
+  --font-size-14: 14px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-30: 30px;
+  --font-size-32: 32px;
+  --font-size-60: 60px;
+  --font-size-100: 100px;
+
+  /* Spacing */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-10: 10px;
+  --space-20: 20px;
+  --space-30: 30px;
+  --space-40: 40px;
+  --space-50: 50px;
+  --space-60: 60px;
+  --space-100: 100px;
+  --space-120: 120px;
+  --space-350: 350px;
+
+  /* Border radius */
+  --radius-none: 0px;
+}
