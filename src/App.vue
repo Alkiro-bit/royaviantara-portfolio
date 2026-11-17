@@ -1,6 +1,7 @@
 <script setup>
 import Header from './components/layout/Header.vue'
 import Hero from './components/sections/Hero.vue'
+import About from './components/sections/About.vue'
 import './styles/base.css'
 </script>
 
@@ -8,7 +9,7 @@ import './styles/base.css'
   <Header />
   <main>
     <Hero />
-    <section id="about" class="page-section" aria-labelledby="about-title"><h2 id="about-title">About</h2></section>
+    <About />
     <section id="experience" class="page-section" aria-labelledby="experience-title"><h2 id="experience-title">Experience</h2></section>
     <section id="projects" class="page-section" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2></section>
     <section id="contact" class="page-section" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2></section>
