@@ -3,6 +3,7 @@ import Header from './components/layout/Header.vue'
 import Hero from './components/sections/Hero.vue'
 import About from './components/sections/About.vue'
 import Experience from './components/sections/Experience.vue'
+import Projects from './components/sections/Projects.vue'
 import './styles/base.css'
 </script>
 
@@ -12,7 +13,7 @@ import './styles/base.css'
     <Hero />
     <About />
     <Experience />
-    <section id="projects" class="page-section" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2></section>
+    <Projects />
     <section id="contact" class="page-section" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2></section>
   </main>
 </template>
