@@ -4,11 +4,11 @@ import { onMounted, onUnmounted, ref } from 'vue'
 const isMenuOpen = ref(false)
 const activeLink = ref('home')
 const links = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: 'Home', target: '#home' },
+  { label: 'About', href: 'About', target: '#about' },
+  { label: 'Experience', href: 'Experience', target: '#experience' },
+  { label: 'Projects', href: 'Projects', target: '#projects' },
+  { label: 'Contact', href: 'Contact', target: '#contact' },
 ]
 
 let observer
@@ -37,6 +37,13 @@ onUnmounted(() => {
 function closeMenu() {
   isMenuOpen.value = false
 }
+
+function navigate(link, event) {
+  event.preventDefault()
+  closeMenu()
+  document.querySelector(link.target)?.scrollIntoView({ behavior: 'smooth' })
+  history.pushState({}, '', link.href)
+}
 </script>
 
 <template>
@@ -50,8 +57,8 @@ function closeMenu() {
           v-for="link in links"
           :key="link.href"
           :href="link.href"
-          :aria-current="activeLink === link.href.slice(1) ? 'true' : undefined"
-          @click="closeMenu"
+          :aria-current="activeLink === link.target.slice(1) ? 'true' : undefined"
+          @click="navigate(link, $event)"
         >{{ link.label }}</a>
       </nav>
     </div>
