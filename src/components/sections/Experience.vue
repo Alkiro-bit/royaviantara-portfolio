@@ -3,6 +3,18 @@ import { computed, ref } from 'vue'
 import ratuArtist from '@/assets/images/ratuArtist.webp'
 import agnesmoArtist from '@/assets/images/agnesmoArtist.webp'
 import arilassoArtist from '@/assets/images/arilassoArtist.webp'
+import newYear2024 from '@/assets/images/Events/NewYear2024.webp'
+import jakartaDalamWarna2025 from '@/assets/images/Events/JakartaDalamWarna2025.webp'
+import hutPuteriIndonesia2024 from '@/assets/images/Events/HutPuteriIndonesia2024.webp'
+import hutPuteriIndonesia2025 from '@/assets/images/Events/HutPuteriIndonesia2025.webp'
+import hutBhayangkara2023 from '@/assets/images/Events/HutBhayangkara2023.webp'
+import hutBhayangkara2024 from '@/assets/images/Events/HutBhayangkara2024.webp'
+import hutBhayangkara2025 from '@/assets/images/Events/HutBhayangkara2025.webp'
+import hutBhayangkara2026 from '@/assets/images/Events/HutBhayangkara2026.webp'
+import aaji2021 from '@/assets/images/Events/AAJI2021.webp'
+import aaji2022 from '@/assets/images/Events/AAJI2022.webp'
+import aaji2023 from '@/assets/images/Events/AAJI2023.webp'
+import aaji2024 from '@/assets/images/Events/AAJI2024.webp'
 import astraLogo from '@/assets/images/Brand Logos/Astra.webp'
 import bcaLogo from '@/assets/images/Brand Logos/BCA.webp'
 import bniLogo from '@/assets/images/Brand Logos/BNI.webp'
@@ -39,12 +51,19 @@ const commercials = [
 ].map(([title, artist, youtubeId, playlist]) => ({ title, artist, youtubeId, playlist }))
 
 const events = [
-  ['New Year Bundaran HI', '2024'],
-  ...['2023', '2024', '2025', '2026'].map((year) => ['HUT Bhayangkara', year]),
-  ...['2024', '2025'].map((year) => ['HUT Puteri Indonesia', year]),
-  ['Tiktok Creator Fest', '2025'],
-  ...['2019', '2021', '2022', '2023', '2024'].map((year) => ['AAJI', year]),
-].map(([title, year]) => ({ title, year }))
+  ['New Year Bundaran HI', '2024', newYear2024],
+  ['HUT Bhayangkara', '2023', hutBhayangkara2023],
+  ['HUT Bhayangkara', '2024', hutBhayangkara2024],
+  ['HUT Bhayangkara', '2025', hutBhayangkara2025],
+  ['HUT Bhayangkara', '2026', hutBhayangkara2026],
+  ['HUT Puteri Indonesia', '2024', hutPuteriIndonesia2024],
+  ['HUT Puteri Indonesia', '2025', hutPuteriIndonesia2025],
+  ['Jakarta Dalam Warna', '2025', jakartaDalamWarna2025],
+  ['AAJI', '2021', aaji2021],
+  ['AAJI', '2022', aaji2022],
+  ['AAJI', '2023', aaji2023],
+  ['AAJI', '2024', aaji2024],
+].map(([title, year, image]) => ({ title, year, image }))
 
 const logos = [
   ['Astra', astraLogo], ['BCA', bcaLogo], ['BNI', bniLogo], ['BRI', briLogo],
@@ -132,7 +151,7 @@ const logoTrack = computed(() => [...logos, ...logos])
           <button type="button" class="events-carousel__control" aria-label="Previous events" @click="scrollEvents(-1)">‹</button>
           <div ref="eventsTrack" class="events-grid" tabindex="0" aria-label="Events and performances carousel">
             <article v-for="event in events" :key="`${event.title}-${event.year}`" class="event-card">
-              <div class="event-card__placeholder" role="img" :aria-label="`${event.title} ${event.year} temporary image placeholder`" />
+              <img class="event-card__placeholder" :src="event.image" :alt="`${event.title} ${event.year}`" />
               <div class="event-card__meta"><span>{{ event.year }}</span><strong>{{ event.title }}</strong></div>
             </article>
           </div>
@@ -168,7 +187,7 @@ const logoTrack = computed(() => [...logos, ...logos])
 .artist-row__details p { font-size: var(--font-size-18); font-weight: 300; }
 .artist-row__years { padding-left: 40px; font-size: var(--font-size-30); font-weight: 300; white-space: nowrap; }
 .commercial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-.commercial-card__media, .event-card__placeholder { aspect-ratio: 390 / 220; background: var(--color-gray-400); }
+.commercial-card__media, .event-card__placeholder { display: block; width: 100%; aspect-ratio: 390 / 220; background: var(--color-gray-400); object-fit: cover; }
 .commercial-card__media { position: relative; }
 .commercial-card iframe { display: block; width: 100%; height: 100%; border: 0; }
 .commercial-card__load { position: relative; display: grid; width: 100%; height: 100%; place-content: center; gap: 8px; border: 0; overflow: hidden; color: var(--color-white); background: transparent; cursor: pointer; }

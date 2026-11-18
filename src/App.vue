@@ -4,6 +4,7 @@ import Hero from './components/sections/Hero.vue'
 import About from './components/sections/About.vue'
 import Experience from './components/sections/Experience.vue'
 import Projects from './components/sections/Projects.vue'
+import Contact from './components/sections/Contact.vue'
 import './styles/base.css'
 </script>
 
@@ -14,7 +15,7 @@ import './styles/base.css'
     <About />
     <Experience />
     <Projects />
-    <section id="contact" class="page-section" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2></section>
+    <Contact />
   </main>
 </template>
 
