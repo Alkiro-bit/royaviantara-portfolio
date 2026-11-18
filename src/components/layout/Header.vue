@@ -1,8 +1,8 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 
-const isMenuOpen = ref(false)
 const activeLink = ref('home')
+const navigation = ref(null)
 const links = [
   { label: 'Home', href: 'Home', target: '#home' },
   { label: 'About', href: 'About', target: '#about' },
@@ -19,13 +19,14 @@ onMounted(() => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           activeLink.value = entry.target.id
+          requestAnimationFrame(centerActiveLink)
         }
       })
     },
     { rootMargin: '-60px 0px -60% 0px' },
   )
   links.forEach((link) => {
-    const section = document.querySelector(link.href)
+    const section = document.querySelector(link.target)
     if (section) observer.observe(section)
   })
 })
@@ -34,25 +35,22 @@ onUnmounted(() => {
   if (observer) observer.disconnect()
 })
 
-function closeMenu() {
-  isMenuOpen.value = false
+function centerActiveLink() {
+  navigation.value?.querySelector('[aria-current="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
 }
 
 function navigate(link, event) {
   event.preventDefault()
-  closeMenu()
   document.querySelector(link.target)?.scrollIntoView({ behavior: 'smooth' })
   history.pushState({}, '', link.href)
+  requestAnimationFrame(centerActiveLink)
 }
 </script>
 
 <template>
   <header class="site-header">
     <div class="site-header__inner">
-      <button class="site-header__toggle" type="button" :aria-expanded="isMenuOpen" aria-controls="site-navigation" aria-label="Toggle navigation menu" @click="isMenuOpen = !isMenuOpen">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-      <nav id="site-navigation" class="site-header__nav" :class="{ 'site-header__nav--open': isMenuOpen }" aria-label="Main navigation">
+      <nav id="site-navigation" ref="navigation" class="site-header__nav" aria-label="Main navigation">
         <a
           v-for="link in links"
           :key="link.href"

@@ -84,38 +84,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header__toggle { display: none; }
 
 @media (max-width: 720px) {
-  .site-header__toggle {
-    display: grid;
-    gap: 5px;
-    width: 42px;
-    height: 42px;
-    margin-left: auto;
-    place-content: center;
-    border: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
-    border-radius: 8px;
-    color: inherit;
-    background: transparent;
-    cursor: pointer;
-  }
-  .site-header__toggle span { display: block; width: 18px; height: 2px; background: currentColor; }
+  .site-header__inner { padding-inline: 12px; }
   .site-header__nav {
-    position: absolute;
-    top: 100%;
-    right: 16px;
-    left: 16px;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
     justify-content: flex-start;
-    gap: 0;
-    padding: 8px;
-    border: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
-    border-radius: 12px;
-    background: var(--color-black);
-    box-shadow: 0 16px 36px color-mix(in srgb, var(--color-black) 60%, transparent);
+    gap: 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 50%;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .site-header__nav--open { display: flex; }
-  .site-header__nav a { padding: 13px 12px; }
+  .site-header__nav::-webkit-scrollbar { display: none; }
+  .site-header__nav a { flex: 0 0 auto; padding: 20px 0; scroll-snap-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
